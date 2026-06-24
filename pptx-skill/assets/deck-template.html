@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>经营分析演示文稿模板</title>
+    <link rel="stylesheet" href="./design.css" />
+    <style>
+      .slide {
+        display: flex;
+        flex: 0 0 auto;
+        flex-direction: column;
+        gap: var(--space-md);
+      }
+
+      .slide-header {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-sm);
+      }
+
+      .slide-title {
+        font-size: var(--type-title-size);
+        font-weight: 700;
+        line-height: var(--type-title-line);
+      }
+
+      .slide-subtitle {
+        color: var(--color-muted);
+        font-size: var(--type-caption-size);
+        line-height: var(--type-caption-line);
+      }
+
+      .title-rule {
+        flex: 0 0 auto;
+        width: 100%;
+        height: 1px;
+      }
+
+      .slide-main {
+        flex: 1 1 auto;
+        min-height: 0;
+      }
+
+      .slide-footer {
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      .page-number {
+        color: var(--color-muted);
+        font-size: var(--type-caption-size);
+        line-height: var(--type-caption-line);
+      }
+
+      .section-title {
+        color: var(--color-primary);
+        font-size: var(--type-section-size);
+        font-weight: 700;
+        line-height: var(--type-section-line);
+      }
+
+      .accent,
+      .bullet-mark {
+        color: var(--color-primary);
+        font-weight: 700;
+      }
+
+      .positive {
+        color: var(--color-positive);
+        font-weight: 700;
+      }
+
+      .page-one-main,
+      .page-two-main {
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+
+      .metric-grid {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: var(--space-sm);
+      }
+
+      .metric-card {
+        grid-column: span 3;
+        display: grid;
+      }
+
+      .metric-card-bg,
+      .metric-card-content {
+        grid-area: 1 / 1;
+      }
+
+      .metric-card-bg {
+        width: 100%;
+        height: 136px;
+      }
+
+      .metric-card-content {
+        display: grid;
+        grid-template-rows:
+          var(--type-caption-line)
+          var(--type-display-line)
+          var(--type-caption-line);
+        align-content: start;
+        padding: var(--space-sm);
+      }
+
+      .metric-label {
+        color: var(--color-muted);
+        font-size: var(--type-caption-size);
+        font-weight: 500;
+        line-height: var(--type-caption-line);
+      }
+
+      .metric-value {
+        color: var(--color-primary);
+        font-size: var(--type-display-size);
+        font-weight: 600;
+        line-height: var(--type-display-line);
+      }
+
+      .metric-value-row {
+        font-size: var(--type-display-size);
+        font-weight: 600;
+        line-height: var(--type-display-line);
+      }
+
+      .metric-unit {
+        font-size: var(--type-body-size);
+        font-weight: 500;
+        line-height: var(--type-body-line);
+      }
+
+      .metric-note {
+        color: var(--color-muted);
+        font-size: var(--type-caption-size);
+        line-height: var(--type-caption-line);
+      }
+
+      .insight-grid {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: var(--space-lg);
+        min-height: 0;
+      }
+
+      .bullet-region,
+      .chart-region,
+      .narrative-block {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-sm);
+        min-width: 0;
+        min-height: 0;
+      }
+
+      .bullet-region,
+      .chart-region {
+        grid-column: span 6;
+      }
+
+      .bullet-list {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-sm);
+      }
+
+      .bar-chart {
+        flex: 1 1 auto;
+        width: 100%;
+        min-height: 0;
+      }
+
+      .chart-label {
+        fill: var(--color-muted);
+        font-size: var(--type-caption-size);
+        line-height: var(--type-caption-line);
+      }
+
+      .chart-value {
+        fill: var(--color-primary);
+        font-size: var(--type-caption-size);
+        font-weight: 700;
+        line-height: var(--type-caption-line);
+      }
+
+      .narrative-grid {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: var(--space-lg);
+      }
+
+      .narrative-block {
+        grid-column: span 6;
+      }
+
+      .table-region {
+        min-width: 0;
+        min-height: 0;
+      }
+
+      .performance-table th:first-child,
+      .performance-table td:first-child {
+        width: 28%;
+      }
+
+      .performance-table tbody tr:nth-child(even) td {
+        background: var(--color-surface);
+      }
+    </style>
+  </head>
+  <body>
+    <section class="slide">
+      <div class="slide-header">
+        <p class="slide-title">2025 年经营表现概览</p>
+        <p class="slide-subtitle">
+          核心指标稳健增长，盈利能力与运营效率同步改善
+        </p>
+      </div>
+
+      <svg class="title-rule" viewBox="0 0 1344 1" aria-hidden="true">
+        <line
+          x1="0"
+          y1="0.5"
+          x2="1344"
+          y2="0.5"
+          stroke="var(--color-line)"
+          stroke-width="1"
+        ></line>
+      </svg>
+
+      <div class="slide-main page-one-main">
+        <div class="metric-grid">
+          <div class="metric-card">
+            <svg class="metric-card-bg" viewBox="0 0 324 136" aria-hidden="true">
+              <rect x="0" y="0" width="324" height="136" fill="var(--color-surface)"></rect>
+            </svg>
+            <div class="metric-card-content">
+              <p class="metric-label">营业收入</p>
+              <p class="metric-value-row"><span class="metric-value">128.6</span><span class="metric-unit"> 亿元</span></p>
+              <p class="metric-note positive">同比 +18.4%</p>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <svg class="metric-card-bg" viewBox="0 0 324 136" aria-hidden="true">
+              <rect x="0" y="0" width="324" height="136" fill="var(--color-surface)"></rect>
+            </svg>
+            <div class="metric-card-content">
+              <p class="metric-label">归母净利润</p>
+              <p class="metric-value-row"><span class="metric-value">36.2</span><span class="metric-unit"> 亿元</span></p>
+              <p class="metric-note positive">同比 +24.7%</p>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <svg class="metric-card-bg" viewBox="0 0 324 136" aria-hidden="true">
+              <rect x="0" y="0" width="324" height="136" fill="var(--color-surface)"></rect>
+            </svg>
+            <div class="metric-card-content">
+              <p class="metric-label">综合毛利率</p>
+              <p class="metric-value-row"><span class="metric-value">61.8</span><span class="metric-unit">%</span></p>
+              <p class="metric-note">较上年提升 <span class="accent">2.6%</span></p>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <svg class="metric-card-bg" viewBox="0 0 324 136" aria-hidden="true">
+              <rect x="0" y="0" width="324" height="136" fill="var(--color-surface)"></rect>
+            </svg>
+            <div class="metric-card-content">
+              <p class="metric-label">经营现金流</p>
+              <p class="metric-value-row"><span class="metric-value">42.5</span><span class="metric-unit"> 亿元</span></p>
+              <p class="metric-note">现金利润比 <span class="accent">117%</span></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="insight-grid">
+          <div class="bullet-region">
+            <p class="section-title">关键经营判断</p>
+            <div class="bullet-list">
+              <p>
+                <span class="bullet-mark">•</span> 高毛利业务占比升至
+                46%，成为利润增长的主要来源。
+              </p>
+              <p>
+                <span class="bullet-mark">•</span> 核心客户续约率达
+                92%，新增客户回收周期继续缩短。
+              </p>
+              <p>
+                <span class="bullet-mark">•</span>
+                资源向高增长区域集中，单位投入产出持续改善。
+              </p>
+              <p>
+                <span class="bullet-mark">•</span>
+                经营现金流增速快于收入增速，利润质量保持稳健。
+              </p>
+              <p>
+                <span class="bullet-mark">•</span> 成长与新兴业务收入占比达
+                43.7%，业务结构更均衡。
+              </p>
+              <p>
+                <span class="bullet-mark">•</span>
+                重点产品渗透率提升，为下一周期增长提供支撑。
+              </p>
+            </div>
+          </div>
+
+          <div class="chart-region">
+            <svg class="bar-chart" data-pptx-role="chart" viewBox="0 0 540 270">
+              <line
+                x1="42"
+                y1="236"
+                x2="532"
+                y2="236"
+                stroke="var(--color-line)"
+                stroke-width="1"
+              ></line>
+              <line
+                x1="42"
+                y1="145"
+                x2="532"
+                y2="145"
+                stroke="var(--color-line)"
+                stroke-width="1"
+              ></line>
+              <line
+                x1="42"
+                y1="54"
+                x2="532"
+                y2="54"
+                stroke="var(--color-line)"
+                stroke-width="1"
+              ></line>
+
+              <text class="chart-label" x="32" y="240" text-anchor="end">
+                0
+              </text>
+              <text class="chart-label" x="32" y="149" text-anchor="end">
+                40
+              </text>
+              <text class="chart-label" x="32" y="58" text-anchor="end">
+                80
+              </text>
+              <text class="chart-label" x="532" y="18" text-anchor="end">
+                单位：亿元
+              </text>
+
+              <rect
+                x="92"
+                y="71"
+                width="104"
+                height="165"
+                fill="var(--color-primary)"
+              ></rect>
+              <rect
+                x="246"
+                y="148"
+                width="104"
+                height="88"
+                fill="var(--color-primary-mid)"
+              ></rect>
+              <rect
+                x="400"
+                y="196"
+                width="104"
+                height="40"
+                fill="var(--color-primary-light)"
+              ></rect>
+
+              <text class="chart-value" x="144" y="58" text-anchor="middle">
+                72.4
+              </text>
+              <text class="chart-value" x="298" y="135" text-anchor="middle">
+                38.7
+              </text>
+              <text class="chart-value" x="452" y="183" text-anchor="middle">
+                17.5
+              </text>
+
+              <text class="chart-label" x="144" y="262" text-anchor="middle">
+                核心业务
+              </text>
+              <text class="chart-label" x="298" y="262" text-anchor="middle">
+                成长业务
+              </text>
+              <text class="chart-label" x="452" y="262" text-anchor="middle">
+                新兴业务
+              </text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <p class="page-number">01</p>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="slide-header">
+        <p class="slide-title">业务结构与盈利能力</p>
+        <p class="slide-subtitle">
+          增长动能逐步切换，收入结构与资源投入更加均衡
+        </p>
+      </div>
+
+      <svg class="title-rule" viewBox="0 0 1344 1" aria-hidden="true">
+        <line
+          x1="0"
+          y1="0.5"
+          x2="1344"
+          y2="0.5"
+          stroke="var(--color-line)"
+          stroke-width="1"
+        ></line>
+      </svg>
+
+      <div class="slide-main page-two-main">
+        <div class="narrative-grid">
+          <div class="narrative-block">
+            <p class="section-title">增长结构</p>
+            <p>
+              核心业务继续提供稳定的收入基础，成长业务和新兴业务合计收入占比达到
+              <span class="accent">43.7%</span
+              >。随着客户覆盖扩大、产品成熟度提升和重点区域持续渗透，新增业务对整体增长的贡献正在增强，收入结构也更加均衡。
+            </p>
+          </div>
+
+          <div class="narrative-block">
+            <p class="section-title">盈利质量</p>
+            <p>
+              高毛利产品组合占比提升，带动综合毛利率同比增加
+              <span class="accent">2.6%</span
+              >。费用投入进一步聚焦重点区域和核心产品，研发与销售资源使用效率提升，利润增速快于收入增速，经营现金流同步改善。
+            </p>
+          </div>
+        </div>
+
+        <div class="table-region">
+          <table class="performance-table">
+            <thead>
+              <tr>
+                <th>业务板块</th>
+                <th>收入</th>
+                <th>收入占比</th>
+                <th>同比</th>
+                <th>毛利率</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>核心业务</td>
+                <td>72.4 亿元</td>
+                <td>56.3%</td>
+                <td class="positive">+12.6%</td>
+                <td>68.2%</td>
+              </tr>
+              <tr>
+                <td>成长业务</td>
+                <td>38.7 亿元</td>
+                <td>30.1%</td>
+                <td class="positive">+26.8%</td>
+                <td>57.4%</td>
+              </tr>
+              <tr>
+                <td>新兴业务</td>
+                <td>17.5 亿元</td>
+                <td>13.6%</td>
+                <td class="positive">+41.3%</td>
+                <td>45.6%</td>
+              </tr>
+              <tr>
+                <td class="accent">合计</td>
+                <td class="accent">128.6 亿元</td>
+                <td class="accent">100.0%</td>
+                <td class="positive">+18.4%</td>
+                <td class="accent">61.8%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <p class="page-number">02</p>
+      </div>
+    </section>
+  </body>
+</html>

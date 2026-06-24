@@ -1,0 +1,130 @@
+:root {
+  --slide-width: 1536px;
+  --slide-height: 864px;
+  --slide-padding-x: 96px;
+  --slide-padding-y: 64px;
+
+  --font-sans: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+
+  --color-primary: #1b3a5c;
+  --color-primary-mid: #6f879f;
+  --color-primary-light: #aab6c2;
+  --color-positive: #287a5b;
+  --color-negative: #b42318;
+  --color-text: #1e1e2c;
+  --color-muted: #6b7280;
+  --color-line: #d4d8dc;
+  --color-surface: #f2f4f6;
+  --color-background: #ffffff;
+
+  --type-caption-size: 16px;
+  --type-caption-line: 20px;
+  --type-body-size: 20px;
+  --type-body-line: 28px;
+  --type-section-size: 24px;
+  --type-section-line: 32px;
+  --type-title-size: 32px;
+  --type-title-line: 40px;
+  --type-display-size: 48px;
+  --type-display-line: 56px;
+
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 40px;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-md);
+  background: var(--color-surface);
+}
+
+section,
+div,
+p,
+span,
+img,
+table,
+thead,
+tbody,
+tr,
+th,
+td,
+svg {
+  box-sizing: border-box;
+}
+
+.slide {
+  width: var(--slide-width);
+  height: var(--slide-height);
+  padding: var(--slide-padding-y) var(--slide-padding-x);
+  overflow: hidden;
+  color: var(--color-text);
+  background: var(--color-background);
+  font-family: var(--font-sans);
+}
+
+p {
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--type-body-size);
+  font-weight: 400;
+  line-height: var(--type-body-line);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+svg {
+  display: block;
+  overflow: visible;
+}
+
+svg text {
+  fill: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--type-caption-size);
+  font-weight: 400;
+  line-height: var(--type-caption-line);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-family: var(--font-sans);
+}
+
+th,
+td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--color-line);
+  text-align: left;
+  vertical-align: middle;
+}
+
+th {
+  background: var(--color-primary);
+  color: var(--color-background);
+  font-size: var(--type-caption-size);
+  font-weight: 700;
+  line-height: var(--type-caption-line);
+}
+
+td {
+  color: var(--color-text);
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-line);
+}

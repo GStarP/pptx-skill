@@ -1,0 +1,8 @@
+node_modules/
+superpowers/
+workspace/
+
+*.log
+pptx-skill.zip
+
+.DS_Store

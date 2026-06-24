@@ -1,0 +1,14 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check:html": "node scripts/check-html.mjs",
+    "generate:pptx": "node scripts/generate-pptx.mjs",
+    "init:workspace": "node scripts/init-workspace.mjs"
+  },
+  "devDependencies": {
+    "jszip": "^3.10.1",
+    "playwright": "^1.49.0",
+    "pptxgenjs": "^3.12.0"
+  }
+}
