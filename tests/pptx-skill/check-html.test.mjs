@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
+import { readFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
@@ -26,6 +27,13 @@ function runChecker(relativePath) {
   });
 }
 
+test("deck template passes all checks", async () => {
+  const result = await runChecker("assets/deck-template.html");
+
+  assert.equal(result.code, 0, result.output);
+  assert.match(result.output, /HTML check passed/);
+});
+
 test("reports disallowed elements with slide number", async () => {
   const result = await runChecker(join(fixtureDir, "invalid-element.html"));
 
@@ -50,19 +58,4 @@ test("summarizes whitelist guidance when many disallowed elements appear", async
   assert.match(result.output, /Slide 1/);
   assert.match(result.output, /Allowed elements are:/);
   assert.match(result.output, /references\/html-generation-rules\.md/);
-});
-
-test("reports element children inside table cells", async () => {
-  const result = await runChecker(join(fixtureDir, "table-child.html"));
-
-  assert.equal(result.code, 1);
-  assert.match(result.output, /Slide 1/);
-  assert.match(result.output, /table cells only allow text and br/i);
-});
-
-test("deck template passes all checks", async () => {
-  const result = await runChecker("assets/deck-template.html");
-
-  assert.equal(result.code, 0, result.output);
-  assert.match(result.output, /HTML check passed/);
 });

@@ -10,3 +10,10 @@ zip -r pptx-skill.zip pptx-skill \
   -x "pptx-skill/.DS_Store" \
   -x "pptx-skill/**/.DS_Store"
 ```
+
+解压到 workspace/.agents/skills/pptx-skill
+
+```bash
+rm -rf workspace/.agents/skills/pptx-skill | echo "cleaned"
+unzip -o pptx-skill.zip -d workspace/.agents/skills
+```

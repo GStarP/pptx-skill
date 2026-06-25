@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
-import { mkdtemp, readFile, rm, stat } from "node:fs/promises";
+import { mkdtemp, readFile, readdir, rm, stat } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -54,15 +54,17 @@ test("task_name 只能包含字母和数字", async () => {
 
 test("创建任务工作目录并复制 design.css", async () => {
   const tempDir = await mkdtemp(join(tmpdir(), "init-workspace-"));
-  const taskDir = join(tempDir, "pptx-workspace", "Report2025");
-  const copiedCss = join(taskDir, "assets", "design.css");
 
   try {
     const result = await runInitWorkspace(["--task_name", "Report2025"], tempDir);
 
     assert.equal(result.code, 0, result.output);
     assert.match(result.output, /Workspace ready:/);
-    assert.match(result.output, /pptx-workspace\/Report2025/);
+    assert.match(result.output, /pptx-workspace\/Report2025_\d{8}T\d{9}Z/);
+
+    const [taskName] = await readdir(join(tempDir, "pptx-workspace"));
+    const taskDir = join(tempDir, "pptx-workspace", taskName);
+    const copiedCss = join(taskDir, "assets", "design.css");
 
     const taskStats = await stat(taskDir);
     const assetsStats = await stat(join(taskDir, "assets"));

@@ -259,6 +259,11 @@ async function extractLayoutFromHtml(htmlPath) {
 
       function runsFor(element) {
         return [...element.childNodes].flatMap((node) => {
+          if (node.nodeType === Node.TEXT_NODE) {
+            const text = (node.textContent ?? "").replace(/\s+/g, " ").trim();
+            return text ? [{ type: "text", text }] : [];
+          }
+
           if (node.nodeType === Node.ELEMENT_NODE && node.tagName.toLowerCase() === "span") {
             return [
               {
@@ -577,6 +582,7 @@ function textOptions(style) {
     bold: Number(style.fontWeight ?? 400) >= 600,
     color: toPptxColor(style.color ?? "#000000"),
     align: toPptxAlign(style.align),
+    valign: "top",
   };
 
   if (style.fill) {
@@ -663,14 +669,19 @@ function textValueFor(element) {
 }
 
 function richTextRuns(element) {
-  const fullText = element.text ?? "";
   const baseStyle = element.style ?? {};
   const richRuns = [];
-  let cursor = 0;
 
   for (const run of element.runs) {
+    if (run.type === "text") {
+      richRuns.push({
+        text: run.text,
+        options: textOptions(baseStyle),
+      });
+      continue;
+    }
+
     if (run.type === "span") {
-      const index = fullText.indexOf(run.text, cursor);
       const runStyle = {
         ...baseStyle,
         ...(run.style ?? {}),
@@ -678,18 +689,10 @@ function richTextRuns(element) {
         align: baseStyle.align,
       };
 
-      if (index > cursor) {
-        richRuns.push({
-          text: fullText.slice(cursor, index),
-          options: textOptions(baseStyle),
-        });
-      }
-
       richRuns.push({
         text: run.text,
         options: textOptions(runStyle),
       });
-      cursor = index >= 0 ? index + run.text.length : cursor;
       continue;
     }
 
@@ -700,17 +703,7 @@ function richTextRuns(element) {
         richRuns[richRuns.length - 1].options.breakLine = true;
       }
 
-      if (fullText[cursor] === "\n") {
-        cursor += 1;
-      }
     }
-  }
-
-  if (cursor < fullText.length) {
-    richRuns.push({
-      text: fullText.slice(cursor),
-      options: textOptions(baseStyle),
-    });
   }
 
   return richRuns;
@@ -852,7 +845,7 @@ function shapeOptions(style) {
   if (style.stroke) {
     options.line = {
       color: toPptxColor(style.stroke),
-      width: (style.strokeWidth ?? 1) / PX_PER_IN,
+      width: (style.strokeWidth ?? 1) * PT_PER_PX,
     };
   }
 

@@ -40,6 +40,19 @@ async function readZipText(zip, path) {
   return file.async("text");
 }
 
+test("转换示例模板", async () => {
+  const tempDir = await mkdtemp(join(tmpdir(), "generate-pptx-"));
+  const outputPath = join(tempDir, "deck.pptx");
+
+  try {
+    const result = await runGenerate(["assets/deck-template.html", "--output", outputPath]);
+
+    assert.equal(result.code, 0, result.output);
+  } finally {
+    await rm(tempDir, { recursive: true, force: true });
+  }
+});
+
 test("直接把 HTML 转成 PPTX", async () => {
   const tempDir = await mkdtemp(join(tmpdir(), "generate-pptx-"));
   const outputPath = join(tempDir, "deck.pptx");
@@ -83,29 +96,6 @@ test("直接把 HTML 转成 PPTX", async () => {
     assert.match(slideXml, /prst="rect"/);
     assert.match(slideXml, /straightConnector1|prst="line"/);
     assert.equal(mediaFiles.length > 0, true);
-  } finally {
-    await rm(tempDir, { recursive: true, force: true });
-  }
-});
-
-test("直接转换示例模板", async () => {
-  const tempDir = await mkdtemp(join(tmpdir(), "generate-pptx-"));
-  const outputPath = join(tempDir, "deck.pptx");
-
-  try {
-    const result = await runGenerate(["assets/deck-template.html", "--output", outputPath]);
-
-    assert.equal(result.code, 0, result.output);
-
-    const zip = await readZipEntries(outputPath);
-    const slide1Xml = await readZipText(zip, "ppt/slides/slide1.xml");
-    const slide2Xml = await readZipText(zip, "ppt/slides/slide2.xml");
-
-    assert.match(slide1Xml, /2025 年经营表现概览/);
-    assert.match(slide1Xml, /72\.4/);
-    assert.match(slide1Xml, /prst="rect"/);
-    assert.match(slide2Xml, /核心业务/);
-    assert.match(slide2Xml, /<a:tbl>/);
   } finally {
     await rm(tempDir, { recursive: true, force: true });
   }

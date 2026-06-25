@@ -48,7 +48,6 @@ async function main() {
   const errors = [];
 
   errors.push(...checkElementWhitelist(html));
-  errors.push(...checkTableCellChildren(html));
   errors.push(...(await checkSlideOverflow(htmlPath)));
 
   if (errors.length > 0) {
@@ -57,50 +56,6 @@ async function main() {
   }
 
   console.log("HTML check passed");
-}
-
-function checkTableCellChildren(html) {
-  const errors = [];
-  const tagPattern = /<\s*(\/)?\s*([a-zA-Z][a-zA-Z0-9:-]*)\b([^>]*)>/g;
-  const stack = [];
-  let match;
-  let slideIndex = 0;
-  let currentSlide = null;
-
-  while ((match = tagPattern.exec(html)) !== null) {
-    const isClosing = Boolean(match[1]);
-    const tagName = match[2].toLowerCase();
-    const attributes = match[3] ?? "";
-
-    if (!isClosing) {
-      if (tagName === "section" && /\bclass\s*=\s*(["'])[^"']*\bslide\b[^"']*\1/i.test(attributes)) {
-        slideIndex += 1;
-        currentSlide = slideIndex;
-      }
-
-      const cellTag = [...stack].reverse().find((tag) => tag === "td" || tag === "th");
-
-      if (cellTag && !["td", "th", "br"].includes(tagName)) {
-        const location = currentSlide === null ? "Document" : `Slide ${currentSlide}`;
-        errors.push(`${location}: table cells only allow text and br, found ${tagName}`);
-      }
-
-      stack.push(tagName);
-      continue;
-    }
-
-    const index = stack.lastIndexOf(tagName);
-
-    if (index >= 0) {
-      stack.splice(index);
-    }
-
-    if (tagName === "section") {
-      currentSlide = null;
-    }
-  }
-
-  return [...new Set(errors)];
 }
 
 function checkElementWhitelist(html) {

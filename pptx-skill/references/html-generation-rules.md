@@ -24,11 +24,13 @@ html head meta title link style body
 
 `section`：仅用于代表 PPTX 页面，必须有 `slide` 类名。
 
-`div`：用于布局。
+`div`：用于布局，或矩形装饰。
 
-- 仅允许 block、flex 和 grid 布局
-- 仅允许纯色背景和普通实线边框，禁止其它视觉样式
+- 用于布局时仅允许 block、flex 和 grid 布局
+- 仅允许纯色背景，禁止其它视觉样式
   - 有视觉样式的 `div` 将被转为 PPTX 原生形状，没有的则不会在 PPTX 中体现
+- 用于矩形装饰时允许 `position: absolute`，但禁止承担布局职责
+  - 仅允许相对于父容器使用绝对定位，父容器必须添加 `position: relative`
 
 ### 2.3 文本元素
 
@@ -36,8 +38,8 @@ html head meta title link style body
 
 - `p` 内仅允许文字、`span` 和 `br`
 - 仅允许设置文字相关样式：字体、字号、行高、字重、颜色、对齐
-  - 禁止设置视觉样式如背景颜色等
-  - 禁止设置布局样式如内外边距等，布局依靠父级 `div` 实现
+  - 禁止设置视觉样式，如背景颜色等
+  - 禁止设置布局样式，如内外边距等，布局依靠父级 `div` 实现
 
 `span`：用于表达局部特殊文字样式。
 
@@ -58,6 +60,9 @@ svg g rect circle ellipse line polyline polygon text
 
 - `<svg data-pptx-role="chart">` 代表此 svg 为图表
 - 只有图表 svg 可以包含 `text`，用于坐标轴、刻度、数据标签、系列名称等必须跟随图表坐标的文字
+- 不应使用 svg 的情况：
+  - 背景色优先用 div + 背景色 实现
+  - 矩形色块优先用 div + 背景色 + 绝对定位 实现
 
 ### 2.5 图片元素
 
@@ -89,16 +94,17 @@ table thead tbody tr th td
   - 除 `.slide` 和 `svg` 外，禁止设置固定像素宽高
   - `min-width: 0`、`min-height: 0` 等用于允许 grid/flex 子项正确收缩的技术性声明不受限制
   - 纵向主要依靠内容自然向下延展，如果超过可用区域，检查脚本会提示，你应该根据提示调整内容
-- 禁止使用 `position: absolute`、`fixed`、`sticky`
+- 禁止使用 `position: fixed`、`sticky`
+- 默认禁止使用 `position: absolute`。仅矩形装饰 `div` 可以相对父级容器使用绝对定位，父容器必须添加 `position: relative`；绝对定位元素不得承担正文、标题、图表等内容布局职责
 - 禁止使用 `transform` 移动或缩放元素
 
 ### 4.3 视觉效果
 
-- 禁止使用动画和 transition
-- 禁止使用难以还原到 PPTX 中的视觉效果，包括但不限于渐变、阴影、filter、混合模式、背景图片等
+- 禁止使用动画
+- 禁止使用难以还原到 PPTX 中的视觉效果，包括但不限于渐变、阴影、filter、背景图片等
 
 ### 4.4 样式最小化
 
 - 只声明必需的样式
   - 不重复声明浏览器默认值、继承值或 `design.css` 提供的基础样式
-  - 能通过父级 grid/flex 布局自然获得的尺寸，不在子元素上重复指定
+  - 能通过布局自然获得的尺寸，不在元素上重复指定

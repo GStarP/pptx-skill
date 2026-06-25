@@ -28,9 +28,10 @@
   --type-display-size: 48px;
   --type-display-line: 56px;
 
-  --space-sm: 16px;
-  --space-md: 24px;
-  --space-lg: 40px;
+  --space-xs: 16px;
+  --space-sm: 24px;
+  --space-md: 36px;
+  --space-lg: 48px;
 }
 
 html,

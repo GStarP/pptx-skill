@@ -20,7 +20,7 @@ async function main() {
 
   const skillDir = dirname(dirname(fileURLToPath(import.meta.url)));
   const workspaceRoot = resolve(process.cwd(), "pptx-workspace");
-  const taskDir = resolve(workspaceRoot, taskName);
+  const taskDir = resolve(workspaceRoot, `${taskName}_${timestampForDirectory()}`);
   const assetsDir = resolve(taskDir, "assets");
   const logsDir = resolve(taskDir, "logs");
   const sourceCss = resolve(skillDir, "assets", "design.css");
@@ -31,6 +31,11 @@ async function main() {
   await copyFile(sourceCss, targetCss);
 
   console.log(`Workspace ready: ${taskDir}`);
+}
+
+function timestampForDirectory(date = new Date()) {
+  const milliseconds = String(date.getUTCMilliseconds()).padStart(3, "0");
+  return date.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, `${milliseconds}Z`);
 }
 
 function parseArgs(args) {

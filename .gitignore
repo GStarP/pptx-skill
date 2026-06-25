@@ -3,6 +3,7 @@ superpowers/
 workspace/
 
 *.log
+*.pptx
 pptx-skill.zip
 
 .DS_Store
