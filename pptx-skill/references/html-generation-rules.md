@@ -26,10 +26,10 @@ html head meta title link style body
 
 `div`：用于布局，或矩形装饰。
 
-- 用于布局时仅允许 block、flex 和 grid 布局
+- 仅允许 block、flex 和 grid 布局
 - 仅允许纯色背景，禁止其它视觉样式
   - 有视觉样式的 `div` 将被转为 PPTX 原生形状，没有的则不会在 PPTX 中体现
-- 用于矩形装饰时允许 `position: absolute`，但禁止承担布局职责
+- 用作矩形装饰时允许 `position: absolute`，但禁止承担布局职责
   - 仅允许相对于父容器使用绝对定位，父容器必须添加 `position: relative`
 
 ### 2.3 文本元素
@@ -56,7 +56,7 @@ html head meta title link style body
 svg g rect circle ellipse line polyline polygon text
 ```
 
-仅允许使用这些元素构建 svg。svg 用于装饰和图表，被转为 PPTX 原生形状。
+仅允许使用这些元素构建 svg。用于装饰和图表，被转为 PPTX 原生形状。
 
 - `<svg data-pptx-role="chart">` 代表此 svg 为图表
 - 只有图表 svg 可以包含 `text`，用于坐标轴、刻度、数据标签、系列名称等必须跟随图表坐标的文字
@@ -78,33 +78,47 @@ table thead tbody tr th td
 
 仅允许使用这些元素构建表格。被转为 PPTX 表格。
 
-- `th` 和 `td` 默认左对齐，仅允许直接包含文字
+- `th` 和 `td` 左对齐，仅允许直接包含文字
 - 支持的样式：背景色、边框、字体、字号、字重、颜色、对齐
 
-## 4. CSS 规则
+## 3. CSS 规则
 
-### 4.1 样式来源
+### 3.1 样式来源
 
 - design token 和基础样式放在 `<SKILL_ROOT>/assets/design.css` 中
 - 当前 HTML 的样式写在 `<style>` 中，禁止使用行内样式
 
-### 4.2 布局规则
+### 3.2 布局规则
 
 - 布局依靠正常文档流、grid、flex
   - 除 `.slide` 和 `svg` 外，禁止设置固定像素宽高
-  - `min-width: 0`、`min-height: 0` 等用于允许 grid/flex 子项正确收缩的技术性声明不受限制
-  - 纵向主要依靠内容自然向下延展，如果超过可用区域，检查脚本会提示，你应该根据提示调整内容
+    - `min-width: 0`、`min-height: 0` 等用于允许 grid/flex 子项正确收缩的技术性声明不受限制
+  - 纵向依靠内容自然向下延展，如果超过可用区域，检查脚本会提示，你应该根据提示调整内容或样式
 - 禁止使用 `position: fixed`、`sticky`
-- 默认禁止使用 `position: absolute`。仅矩形装饰 `div` 可以相对父级容器使用绝对定位，父容器必须添加 `position: relative`；绝对定位元素不得承担正文、标题、图表等内容布局职责
+- 默认不使用 `position: absolute`，以下情况除外
+  - 页眉 `.slide-header` 和页脚 `.slide-footer`
+  - `div` 用作矩形装饰
 - 禁止使用 `transform` 移动或缩放元素
 
-### 4.3 视觉效果
+### 3.3 视觉效果
 
 - 禁止使用动画
 - 禁止使用难以还原到 PPTX 中的视觉效果，包括但不限于渐变、阴影、filter、背景图片等
 
-### 4.4 样式最小化
+### 3.4 样式最小化
 
 - 只声明必需的样式
   - 不重复声明浏览器默认值、继承值或 `design.css` 提供的基础样式
   - 能通过布局自然获得的尺寸，不在元素上重复指定
+
+## 4. 页眉与页脚
+
+页眉和页脚属于辅助区域，通过绝对定位放在 `.slide` 顶部和底部，不参与正文布局。
+
+- 仅目录页、内容页包含页眉和页脚，封面页、章节页和结尾页不包含
+- 页眉
+  - 类名 `.slide-header`
+  - 主要用于显示 logo
+- 页脚
+  - 类名 `.slide-footer`
+  - 主要用于显示页码

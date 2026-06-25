@@ -7,13 +7,14 @@
     <link rel="stylesheet" href="./design.css" />
     <style>
       .slide {
+        position: relative;
         display: flex;
         flex: 0 0 auto;
         flex-direction: column;
         gap: var(--space-lg);
       }
 
-      .slide-header {
+      .slide-title-area {
         display: flex;
         flex-direction: column;
         gap: var(--space-xs);
@@ -42,9 +43,22 @@
         min-height: 0;
       }
 
+      .slide-header {
+        position: absolute;
+        top: calc(var(--slide-padding-y) / 2);
+        right: calc(var(--slide-padding-y) / 2);
+      }
+
+      .slide-logo {
+        width: 48px;
+        height: 48px;
+        object-fit: contain;
+      }
+
       .slide-footer {
-        display: flex;
-        justify-content: flex-end;
+        position: absolute;
+        bottom: calc(var(--slide-padding-y) / 2);
+        right: calc(var(--slide-padding-y) / 2);
       }
 
       .page-number {
@@ -523,6 +537,10 @@
     </section>
 
     <section class="slide">
+      <div class="slide-header">
+        <img class="slide-logo" src="./logo.png" alt="" />
+      </div>
+
       <div class="agenda-header">
         <p class="agenda-title-page">目录</p>
         <svg class="title-rule" viewBox="0 0 1344 1" aria-hidden="true">
@@ -641,6 +659,10 @@
 
     <section class="slide">
       <div class="slide-header">
+        <img class="slide-logo" src="./logo.png" alt="" />
+      </div>
+
+      <div class="slide-title-area">
         <p class="slide-title">2025 年经营表现概览</p>
         <p class="slide-subtitle">
           核心指标稳健增长，盈利能力与运营效率同步改善
@@ -832,6 +854,10 @@
 
     <section class="slide">
       <div class="slide-header">
+        <img class="slide-logo" src="./logo.png" alt="" />
+      </div>
+
+      <div class="slide-title-area">
         <p class="slide-title">业务结构与盈利能力</p>
         <p class="slide-subtitle">
           增长动能逐步切换，收入结构与资源投入更加均衡
@@ -925,6 +951,10 @@
 
     <section class="slide">
       <div class="slide-header">
+        <img class="slide-logo" src="./logo.png" alt="" />
+      </div>
+
+      <div class="slide-title-area">
         <p class="slide-title">关键管理动作拆解</p>
         <p class="slide-subtitle">
           围绕客户、产品、区域和组织能力形成闭环执行体系
@@ -1028,6 +1058,10 @@
 
     <section class="slide">
       <div class="slide-header">
+        <img class="slide-logo" src="./logo.png" alt="" />
+      </div>
+
+      <div class="slide-title-area">
         <p class="slide-title">增长来源与管理启示</p>
         <p class="slide-subtitle">
           收入增量更多来自高复用业务，管理重点转向结构质量

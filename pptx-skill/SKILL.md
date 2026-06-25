@@ -52,8 +52,9 @@ pptx-workspace/
 
 阅读并理解 HTML 生成规范 `<skill_dir>/references/html-generation-rules.md`，遵守设计规范 `<skill_dir>/references/design.md`，参考 `<skill_dir>/assets/deck-template.html`，结合用户提供的内容，在制作目录中生成 `deck.html` 文件。
 
-- HTML 分为多个页面，**禁止一次性生成全部页面**，每次生成一页
-- 每生成一页，都要检查 HTML
+- HTML 分为多个页面，**禁止一次性生成全部页面**
+  - 先使用 write 工具生成仅包含第一页的 HTML，再使用 write/edit/patch 工具修改 HTML 文件
+  - 每生成一页，都要检查 HTML
 
 #### 3.1 检查 HTML
 

@@ -135,37 +135,43 @@ async function checkSlideOverflow(htmlPath) {
         const descendants = [...slide.querySelectorAll("*")]
           .filter((element) => {
             const elementStyle = getComputedStyle(element);
-            return elementStyle.display !== "none" && elementStyle.visibility !== "hidden";
+            return (
+              elementStyle.display !== "none" &&
+              elementStyle.visibility !== "hidden" &&
+              !element.closest(".slide-header, .slide-footer")
+            );
           })
-          .map((element) => element.getBoundingClientRect())
-          .filter((box) => box.width > 0 || box.height > 0);
+          .map((element) => ({ element, box: element.getBoundingClientRect() }))
+          .filter(({ box }) => box.width > 0 || box.height > 0);
 
-        if (descendants.length === 0) {
-          return [];
-        }
+        return descendants.flatMap(({ element, box }) => {
+          const horizontalOverflow = Math.ceil(Math.max(0, contentLeft - box.left, box.right - contentRight));
+          const verticalOverflow = Math.ceil(Math.max(0, contentTop - box.top, box.bottom - contentBottom));
+          const parts = [];
 
-        const minLeft = Math.min(...descendants.map((box) => box.left));
-        const maxRight = Math.max(...descendants.map((box) => box.right));
-        const minTop = Math.min(...descendants.map((box) => box.top));
-        const maxBottom = Math.max(...descendants.map((box) => box.bottom));
-        const horizontalOverflow = Math.ceil(Math.max(0, contentLeft - minLeft, maxRight - contentRight));
-        const verticalOverflow = Math.ceil(Math.max(0, contentTop - minTop, maxBottom - contentBottom));
-        const parts = [];
+          if (horizontalOverflow > 0) {
+            parts.push(`horizontal overflow: ${horizontalOverflow}px`);
+          }
 
-        if (horizontalOverflow > 0) {
-          parts.push(`horizontal overflow: ${horizontalOverflow}px`);
-        }
+          if (verticalOverflow > 0) {
+            parts.push(`vertical overflow: ${verticalOverflow}px`);
+          }
 
-        if (verticalOverflow > 0) {
-          parts.push(`vertical overflow: ${verticalOverflow}px`);
-        }
+          if (parts.length === 0) {
+            return [];
+          }
 
-        if (parts.length === 0) {
-          return [];
-        }
-
-        return [`Slide ${index + 1}: content overflow (${parts.join(", ")})`];
+          return [`Slide ${index + 1}: ${elementLabel(element)} overflow (${parts.join(", ")})`];
+        });
       });
+
+      function elementLabel(element) {
+        const tag = element.tagName.toLowerCase();
+        const id = element.id ? `#${element.id}` : "";
+        const classes = [...element.classList].map((className) => `.${className}`).join("");
+
+        return `${tag}${id}${classes}`;
+      }
     });
   } finally {
     await browser.close();

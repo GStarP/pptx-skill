@@ -34,6 +34,27 @@ test("deck template passes all checks", async () => {
   assert.match(result.output, /HTML check passed/);
 });
 
+test("deck template uses absolute page chrome outside body layout", async () => {
+  const html = await readFile(join(skillDir, "assets", "deck-template.html"), "utf8");
+
+  assert.match(html, /\.slide\s*\{[\s\S]*position:\s*relative;/);
+  assert.match(html, /\.slide-header\s*\{[\s\S]*position:\s*absolute;/);
+  assert.match(html, /\.slide-footer\s*\{[\s\S]*position:\s*absolute;/);
+  assert.match(html, /\.slide-title-area\s*\{/);
+  assert.doesNotMatch(html, /<div class="slide-header">\s*<p class="slide-title">/);
+
+  const slideMatches = [...html.matchAll(/<section class="slide[^"]*">([\s\S]*?)<\/section>/g)];
+  const slides = slideMatches.map((match) => match[0]);
+
+  assert.equal(slides.length, 8);
+  assert.equal((html.match(/<img class="slide-logo" src="\.\/logo\.png" alt="" \/>/g) ?? []).length, 5);
+
+  assert.equal(slides[0].includes("slide-logo"), false, "cover slide should not have a logo header");
+  assert.equal(slides[1].includes("slide-logo"), true, "agenda slide should have a logo header");
+  assert.equal(slides[2].includes("slide-logo"), false, "section slide should not have a logo header");
+  assert.equal(slides[7].includes("slide-logo"), false, "closing slide should not have a logo header");
+});
+
 test("reports disallowed elements with slide number", async () => {
   const result = await runChecker(join(fixtureDir, "invalid-element.html"));
 
@@ -47,8 +68,8 @@ test("reports content overflow direction and pixels", async () => {
   const result = await runChecker(join(fixtureDir, "overflow.html"));
 
   assert.equal(result.code, 1);
-  assert.match(result.output, /Slide 1/);
-  assert.match(result.output, /horizontal overflow: \d+px/i);
+  assert.match(result.output, /Slide 1: div\.wide-box overflow \(horizontal overflow: \d+px, vertical overflow: \d+px\)/i);
+  assert.doesNotMatch(result.output, /content overflow/i);
 });
 
 test("summarizes whitelist guidance when many disallowed elements appear", async () => {

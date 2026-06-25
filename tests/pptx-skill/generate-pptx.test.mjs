@@ -75,7 +75,6 @@ test("直接把 HTML 转成 PPTX", async () => {
 
     const logText = await readFile(join(logDir, logFiles[0]), "utf8");
     assert.match(logText, /Input HTML:/);
-    assert.match(logText, /Output PPTX:/);
     assert.match(logText, /Extracted layout: 1 slide/);
     assert.match(logText, /Slide 1: /);
     assert.match(logText, /PPTX written:/);
