@@ -4,7 +4,8 @@
   "scripts": {
     "check:html": "node scripts/check-html.mjs",
     "generate:pptx": "node scripts/generate-pptx.mjs",
-    "init:workspace": "node scripts/init-workspace.mjs"
+    "init:workspace": "node scripts/init-workspace.mjs",
+    "screenshot:slides": "node scripts/screenshot-slides.mjs"
   },
   "devDependencies": {
     "jszip": "^3.10.1",

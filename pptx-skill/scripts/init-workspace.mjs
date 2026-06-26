@@ -25,10 +25,13 @@ async function main() {
   const logsDir = resolve(taskDir, "logs");
   const sourceCss = resolve(skillDir, "assets", "design.css");
   const targetCss = resolve(assetsDir, "design.css");
+  const sourceLogo = resolve(skillDir, "assets", "logo.png");
+  const targetLogo = resolve(assetsDir, "logo.png");
 
   await mkdir(assetsDir, { recursive: true });
   await mkdir(logsDir, { recursive: true });
   await copyFile(sourceCss, targetCss);
+  await copyFile(sourceLogo, targetLogo);
 
   console.log(`Workspace ready: ${taskDir}`);
 }

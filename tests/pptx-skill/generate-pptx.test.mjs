@@ -106,3 +106,24 @@ test("没有 slide 时失败", async () => {
   assert.equal(result.code, 1);
   assert.match(result.output, /No \.slide elements found/);
 });
+
+test("富文本转换时折叠 HTML 缩进空白但保留 run 间空格", async () => {
+  const tempDir = await mkdtemp(join(tmpdir(), "generate-pptx-"));
+  const outputPath = join(tempDir, "deck.pptx");
+
+  try {
+    const result = await runGenerate([join(fixtureDir, "rich-text-whitespace.html"), "--output", outputPath]);
+
+    assert.equal(result.code, 0, result.output);
+
+    const zip = await readZipEntries(outputPath);
+    const slideXml = await readZipText(zip, "ppt/slides/slide1.xml");
+
+    assert.match(slideXml, /<a:t>• <\/a:t>/);
+    assert.match(slideXml, /<a:t>圆点后应有空格<\/a:t>/);
+    assert.match(slideXml, /<a:t>4,000\+<\/a:t>/);
+    assert.doesNotMatch(slideXml, /<a:t>\s+4,000\+/);
+  } finally {
+    await rm(tempDir, { recursive: true, force: true });
+  }
+});

@@ -65,17 +65,21 @@ test("创建任务工作目录并复制 design.css", async () => {
     const [taskName] = await readdir(join(tempDir, "pptx-workspace"));
     const taskDir = join(tempDir, "pptx-workspace", taskName);
     const copiedCss = join(taskDir, "assets", "design.css");
+    const copiedLogo = join(taskDir, "assets", "logo.png");
 
     const taskStats = await stat(taskDir);
     const assetsStats = await stat(join(taskDir, "assets"));
     const logsStats = await stat(join(taskDir, "logs"));
     const sourceCss = await readFile(join(skillDir, "assets", "design.css"), "utf8");
     const targetCss = await readFile(copiedCss, "utf8");
+    const sourceLogo = await readFile(join(skillDir, "assets", "logo.png"));
+    const targetLogo = await readFile(copiedLogo);
 
     assert.equal(taskStats.isDirectory(), true);
     assert.equal(assetsStats.isDirectory(), true);
     assert.equal(logsStats.isDirectory(), true);
     assert.equal(targetCss, sourceCss);
+    assert.deepEqual(targetLogo, sourceLogo);
   } finally {
     await rm(tempDir, { recursive: true, force: true });
   }

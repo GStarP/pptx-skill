@@ -258,28 +258,42 @@ async function extractLayoutFromHtml(htmlPath) {
       }
 
       function runsFor(element) {
-        return [...element.childNodes].flatMap((node) => {
+        const runs = [];
+
+        for (const node of element.childNodes) {
           if (node.nodeType === Node.TEXT_NODE) {
-            const text = (node.textContent ?? "").replace(/\s+/g, " ").trim();
-            return text ? [{ type: "text", text }] : [];
+            appendTextRun(runs, node.textContent ?? "", { type: "text" });
+            continue;
           }
 
           if (node.nodeType === Node.ELEMENT_NODE && node.tagName.toLowerCase() === "span") {
-            return [
-              {
-                type: "span",
-                text: node.textContent ?? "",
-                style: textStyleFor(node),
-              },
-            ];
+            appendTextRun(runs, node.textContent ?? "", {
+              type: "span",
+              style: textStyleFor(node),
+            });
+            continue;
           }
 
           if (node.nodeType === Node.ELEMENT_NODE && node.tagName.toLowerCase() === "br") {
-            return [{ type: "break" }];
+            runs.push({ type: "break" });
           }
+        }
 
-          return [];
-        });
+        return runs;
+      }
+
+      function appendTextRun(runs, rawText, run) {
+        const text = rawText.replace(/\s+/g, " ").trim();
+
+        if (!text) {
+          return;
+        }
+
+        if (/^\s/.test(rawText) && runs.length > 0 && runs[runs.length - 1].text !== undefined) {
+          runs[runs.length - 1].text += " ";
+        }
+
+        runs.push({ ...run, text });
       }
 
       function visible(element) {
