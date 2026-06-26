@@ -59,24 +59,35 @@ test("reports disallowed elements with slide number", async () => {
   const result = await runChecker(join(fixtureDir, "invalid-element.html"));
 
   assert.equal(result.code, 1);
-  assert.match(result.output, /Slide 1/);
-  assert.match(result.output, /disallowed elements/i);
-  assert.match(result.output, /article/);
+  assert.match(result.output, /^disallowed elements \| Slide 1 \| article$/m);
 });
 
 test("reports content overflow direction and pixels", async () => {
   const result = await runChecker(join(fixtureDir, "overflow.html"));
 
   assert.equal(result.code, 1);
-  assert.match(result.output, /Slide 1: div\.wide-box overflow \(horizontal overflow: \d+px, vertical overflow: \d+px\)/i);
-  assert.doesNotMatch(result.output, /content overflow/i);
+  assert.match(
+    result.output,
+    /^content overflow \| Slide 1 \| slide overflow; selector="div\.wide-box:nth-of-type\(1\)"; horizontal=\d+px; vertical=\d+px$/m,
+  );
+});
+
+test("reports paragraph overflow beyond its parent container", async () => {
+  const result = await runChecker(join(fixtureDir, "paragraph-parent-overflow.html"));
+
+  assert.equal(result.code, 1);
+  assert.match(
+    result.output,
+    /^content overflow \| Slide 1 \| p overflow container; selector="div\.text-card:nth-of-type\(1\) > p:nth-of-type\(1\)"; vertical=\d+px$/m,
+  );
+  assert.doesNotMatch(result.output, /horizontal=0px/);
 });
 
 test("summarizes whitelist guidance when many disallowed elements appear", async () => {
   const result = await runChecker(join(fixtureDir, "many-invalid-elements.html"));
 
   assert.equal(result.code, 1);
-  assert.match(result.output, /Slide 1/);
-  assert.match(result.output, /Allowed elements are:/);
+  assert.match(result.output, /^disallowed elements \| Slide 1 \| Allowed elements are:/m);
+  assert.doesNotMatch(result.output, /disallowed elements found/i);
   assert.match(result.output, /references\/html-generation-rules\.md/);
 });

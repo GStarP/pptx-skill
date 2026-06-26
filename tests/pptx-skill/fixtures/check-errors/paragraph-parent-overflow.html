@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Paragraph Parent Overflow Example</title>
+    <style>
+      .slide {
+        display: block;
+        box-sizing: border-box;
+        width: 1536px;
+        height: 864px;
+        padding: 64px 96px;
+        overflow: hidden;
+      }
+
+      .text-card {
+        display: grid;
+        grid-template-rows: 72px;
+        width: 480px;
+        height: 72px;
+        overflow: hidden;
+      }
+
+      .text-card p {
+        align-self: start;
+        margin: 0;
+        font-size: 24px;
+        line-height: 40px;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="slide">
+      <div class="text-card">
+        <p>
+          这是一段会随文字增长的段落。父容器高度被 grid 行高限制住了，所以段落自身会向下溢出父容器，但仍然没有超出 slide 内容区域。
+        </p>
+      </div>
+    </section>
+  </body>
+</html>
