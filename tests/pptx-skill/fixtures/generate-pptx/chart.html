@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>Chart Test</title>
+    <style>
+      :root {
+        --color-primary: #1b3a5c;
+        --color-primary-mid: #6f879f;
+        --color-muted: #6b7280;
+      }
+      body { margin: 0; font-family: "Microsoft YaHei", sans-serif; }
+      .slide { width: 1536px; height: 864px; padding: 64px; box-sizing: border-box; }
+      .bar-chart { width: 540px; height: 270px; }
+      .chart-placeholder {
+        margin: 0;
+        color: var(--color-muted);
+        font-size: 16px;
+        line-height: 20px;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="slide">
+      <div class="bar-chart" data-pptx-chart>
+        <p class="chart-placeholder">柱状图 · 业务收入</p>
+        <script type="application/json" data-pptx-chart-data>
+        {
+          "type": "bar",
+          "data": [
+            { "name": "收入", "labels": ["核心业务", "成长业务", "新兴业务"], "values": [72.4, 38.7, 17.5] }
+          ],
+          "options": {
+            "barDir": "col",
+            "showValue": true,
+            "chartColors": ["--color-primary", "--color-primary-mid"]
+          }
+        }
+        </script>
+      </div>
+    </section>
+  </body>
+</html>

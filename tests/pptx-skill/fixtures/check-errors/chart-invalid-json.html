@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chart Invalid JSON</title>
+    <style>.slide { width: 1536px; height: 864px; }</style>
+  </head>
+  <body>
+    <section class="slide">
+      <div data-pptx-chart>
+        <p>柱状图</p>
+        <script type="application/json" data-pptx-chart-data>
+        { "type": "bar", "data": [ } }
+        </script>
+      </div>
+    </section>
+  </body>
+</html>

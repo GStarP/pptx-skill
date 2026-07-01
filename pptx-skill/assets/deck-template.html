@@ -334,12 +334,9 @@
         flex: 1 1 auto;
         width: 100%;
         min-height: 0;
-      }
-
-      .line-legend {
-        fill: var(--color-muted);
-        font-size: var(--type-caption-size);
-        line-height: var(--type-caption-line);
+        display: flex;
+        align-items: center;
+        justify-content: center;
       }
 
       .quote-block {
@@ -463,19 +460,17 @@
         flex: 1 1 auto;
         width: 100%;
         min-height: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
       }
 
-      .chart-label {
-        fill: var(--color-muted);
+      .chart-placeholder {
+        margin: 0;
+        color: var(--color-muted);
         font-size: var(--type-caption-size);
         line-height: var(--type-caption-line);
-      }
-
-      .chart-value {
-        fill: var(--color-primary);
-        font-size: var(--type-caption-size);
-        font-weight: 700;
-        line-height: var(--type-caption-line);
+        text-align: center;
       }
 
       .narrative-grid {
@@ -763,87 +758,25 @@
           </div>
 
           <div class="chart-region">
-            <svg class="bar-chart" data-pptx-role="chart" viewBox="0 0 540 270">
-              <line
-                x1="24"
-                y1="236"
-                x2="532"
-                y2="236"
-                stroke="var(--color-line)"
-                stroke-width="1"
-              ></line>
-              <line
-                x1="24"
-                y1="145"
-                x2="532"
-                y2="145"
-                stroke="var(--color-line)"
-                stroke-width="1"
-              ></line>
-              <line
-                x1="24"
-                y1="54"
-                x2="532"
-                y2="54"
-                stroke="var(--color-line)"
-                stroke-width="1"
-              ></line>
-
-              <text class="chart-label" x="16" y="240" text-anchor="end">
-                0
-              </text>
-              <text class="chart-label" x="16" y="149" text-anchor="end">
-                40
-              </text>
-              <text class="chart-label" x="16" y="58" text-anchor="end">
-                80
-              </text>
-              <text class="chart-label" x="532" y="18" text-anchor="end">
-                单位：亿元
-              </text>
-
-              <rect
-                x="72"
-                y="71"
-                width="118"
-                height="165"
-                fill="var(--color-primary)"
-              ></rect>
-              <rect
-                x="242"
-                y="148"
-                width="118"
-                height="88"
-                fill="var(--color-primary-mid)"
-              ></rect>
-              <rect
-                x="412"
-                y="196"
-                width="118"
-                height="40"
-                fill="var(--color-primary-light)"
-              ></rect>
-
-              <text class="chart-value" x="131" y="58" text-anchor="middle">
-                72.4
-              </text>
-              <text class="chart-value" x="301" y="135" text-anchor="middle">
-                38.7
-              </text>
-              <text class="chart-value" x="471" y="183" text-anchor="middle">
-                17.5
-              </text>
-
-              <text class="chart-label" x="131" y="262" text-anchor="middle">
-                核心业务
-              </text>
-              <text class="chart-label" x="301" y="262" text-anchor="middle">
-                成长业务
-              </text>
-              <text class="chart-label" x="471" y="262" text-anchor="middle">
-                新兴业务
-              </text>
-            </svg>
+            <div class="bar-chart" data-pptx-chart>
+              <p class="chart-placeholder">柱状图 · 业务收入结构</p>
+              <script type="application/json" data-pptx-chart-data>
+              {
+                "type": "bar",
+                "data": [
+                  { "name": "收入", "labels": ["核心业务", "成长业务", "新兴业务"], "values": [72.4, 38.7, 17.5] }
+                ],
+                "options": {
+                  "barDir": "col",
+                  "showValue": true,
+                  "valAxisMinVal": 0,
+                  "valAxisMaxVal": 80,
+                  "valGridLine": { "style": "none" },
+                  "chartColors": ["--color-primary", "--color-primary-mid", "--color-primary-light"]
+                }
+              }
+              </script>
+            </div>
           </div>
         </div>
       </div>
@@ -1082,154 +1015,32 @@
       <div class="slide-main line-page-main">
         <div class="line-region">
           <p class="section-title">关键经营指标趋势</p>
-          <svg class="line-chart" data-pptx-role="chart" viewBox="0 0 560 360">
-            <line
-              x1="56"
-              y1="286"
-              x2="520"
-              y2="286"
-              stroke="var(--color-line)"
-              stroke-width="1"
-            ></line>
-            <line
-              x1="56"
-              y1="218"
-              x2="520"
-              y2="218"
-              stroke="var(--color-line)"
-              stroke-width="1"
-            ></line>
-            <line
-              x1="56"
-              y1="150"
-              x2="520"
-              y2="150"
-              stroke="var(--color-line)"
-              stroke-width="1"
-            ></line>
-            <line
-              x1="56"
-              y1="82"
-              x2="520"
-              y2="82"
-              stroke="var(--color-line)"
-              stroke-width="1"
-            ></line>
-            <line
-              x1="56"
-              y1="54"
-              x2="56"
-              y2="286"
-              stroke="var(--color-line)"
-              stroke-width="1"
-            ></line>
-
-            <text class="chart-label" x="44" y="290" text-anchor="end">80</text>
-            <text class="chart-label" x="44" y="222" text-anchor="end">
-              100
-            </text>
-            <text class="chart-label" x="44" y="154" text-anchor="end">
-              120
-            </text>
-            <text class="chart-label" x="44" y="86" text-anchor="end">140</text>
-
-            <polyline
-              points="76,238 184,202 292,158 400,118 508,72"
-              fill="none"
-              stroke="var(--color-primary)"
-              stroke-width="4"
-            ></polyline>
-            <polyline
-              points="76,248 184,228 292,204 400,176 508,148"
-              fill="none"
-              stroke="var(--color-primary-mid)"
-              stroke-width="4"
-            ></polyline>
-
-            <circle cx="76" cy="238" r="5" fill="var(--color-primary)"></circle>
-            <circle
-              cx="184"
-              cy="202"
-              r="5"
-              fill="var(--color-primary)"
-            ></circle>
-            <circle
-              cx="292"
-              cy="158"
-              r="5"
-              fill="var(--color-primary)"
-            ></circle>
-            <circle
-              cx="400"
-              cy="118"
-              r="5"
-              fill="var(--color-primary)"
-            ></circle>
-            <circle cx="508" cy="72" r="5" fill="var(--color-primary)"></circle>
-            <circle
-              cx="76"
-              cy="248"
-              r="5"
-              fill="var(--color-primary-mid)"
-            ></circle>
-            <circle
-              cx="184"
-              cy="228"
-              r="5"
-              fill="var(--color-primary-mid)"
-            ></circle>
-            <circle
-              cx="292"
-              cy="204"
-              r="5"
-              fill="var(--color-primary-mid)"
-            ></circle>
-            <circle
-              cx="400"
-              cy="176"
-              r="5"
-              fill="var(--color-primary-mid)"
-            ></circle>
-            <circle
-              cx="508"
-              cy="148"
-              r="5"
-              fill="var(--color-primary-mid)"
-            ></circle>
-
-            <text class="chart-label" x="76" y="318" text-anchor="middle">
-              2021
-            </text>
-            <text class="chart-label" x="184" y="318" text-anchor="middle">
-              2022
-            </text>
-            <text class="chart-label" x="292" y="318" text-anchor="middle">
-              2023
-            </text>
-            <text class="chart-label" x="400" y="318" text-anchor="middle">
-              2024
-            </text>
-            <text class="chart-label" x="508" y="318" text-anchor="middle">
-              2025
-            </text>
-
-            <rect
-              x="84"
-              y="18"
-              width="22"
-              height="6"
-              fill="var(--color-primary)"
-            ></rect>
-            <text class="line-legend" x="122" y="27">收入指数</text>
-            <rect
-              x="248"
-              y="18"
-              width="22"
-              height="6"
-              fill="var(--color-primary-mid)"
-            ></rect>
-            <text class="line-legend" x="286" y="27">毛利率指数</text>
-          </svg>
+          <div class="line-chart" data-pptx-chart>
+            <p class="chart-placeholder">折线图 · 关键经营指标趋势</p>
+            <script type="application/json" data-pptx-chart-data>
+            {
+              "type": "line",
+              "data": [
+                { "name": "收入指数", "labels": ["2021", "2022", "2023", "2024", "2025"], "values": [92, 102, 113, 123, 135] },
+                { "name": "毛利率指数", "labels": ["2021", "2022", "2023", "2024", "2025"], "values": [90, 95, 101, 108, 116] }
+              ],
+              "options": {
+                "showLegend": true,
+                "legendPos": "b",
+                "lineSmooth": false,
+                "lineDataSymbol": "circle",
+                "lineDataSymbolSize": 6,
+                "showValue": true,
+                "dataLabelPosition": "t",
+                "dataLabelFontSize": 11,
+                "valAxisMinVal": 80,
+                "valAxisMaxVal": 140,
+                "valGridLine": { "style": "none" },
+                "chartColors": ["--color-primary", "--color-primary-mid"]
+              }
+            }
+            </script>
+          </div>
         </div>
 
         <div class="quote-grid">

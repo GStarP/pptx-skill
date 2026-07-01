@@ -91,3 +91,33 @@ test("summarizes whitelist guidance when many disallowed elements appear", async
   assert.doesNotMatch(result.output, /disallowed elements found/i);
   assert.match(result.output, /references\/html-generation-rules\.md/);
 });
+
+test("valid chart placeholder passes checks", async () => {
+  const result = await runChecker(join(fixtureDir, "chart-valid.html"));
+  assert.equal(result.code, 0, result.output);
+  assert.match(result.output, /HTML check passed/);
+});
+
+test("reports chart placeholder missing script", async () => {
+  const result = await runChecker(join(fixtureDir, "chart-missing-script.html"));
+  assert.equal(result.code, 1);
+  assert.match(result.output, /^invalid chart \| Slide 1 \| chart placeholder missing .*script/m);
+});
+
+test("reports chart with invalid JSON", async () => {
+  const result = await runChecker(join(fixtureDir, "chart-invalid-json.html"));
+  assert.equal(result.code, 1);
+  assert.match(result.output, /^invalid chart \| Slide 1 \| chart JSON is not valid/m);
+});
+
+test("reports chart with unsupported type", async () => {
+  const result = await runChecker(join(fixtureDir, "chart-bad-type.html"));
+  assert.equal(result.code, 1);
+  assert.match(result.output, /^invalid chart \| Slide 1 \| type must be one of bar\/line\/pie\/doughnut/m);
+});
+
+test("reports script outside chart placeholder", async () => {
+  const result = await runChecker(join(fixtureDir, "chart-script-outside.html"));
+  assert.equal(result.code, 1);
+  assert.match(result.output, /invalid chart \| Slide 1 \| script must be inside a \[data-pptx-chart\]/);
+});

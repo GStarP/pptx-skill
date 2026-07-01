@@ -16,6 +16,7 @@ const ALLOWED_ELEMENTS = new Set([
   "span",
   "br",
   "svg",
+  "script",
   "g",
   "rect",
   "circle",
@@ -23,7 +24,6 @@ const ALLOWED_ELEMENTS = new Set([
   "line",
   "polyline",
   "polygon",
-  "text",
   "img",
   "table",
   "thead",
@@ -49,6 +49,7 @@ async function main() {
 
   errors.push(...checkElementWhitelist(html));
   errors.push(...(await checkSlideOverflow(htmlPath)));
+  errors.push(...(await checkCharts(htmlPath)));
 
   if (errors.length > 0) {
     console.error(errors.join("\n"));
@@ -99,7 +100,7 @@ function checkElementWhitelist(html) {
   });
 }
 
-async function checkSlideOverflow(htmlPath) {
+async function launchChromium() {
   let chromium;
 
   try {
@@ -109,14 +110,16 @@ async function checkSlideOverflow(htmlPath) {
     process.exit(2);
   }
 
-  let browser;
-
   try {
-    browser = await chromium.launch();
+    return await chromium.launch();
   } catch {
     console.error("Missing Playwright Chromium browser. Run:\n  npm install\n  npx playwright install chromium");
     process.exit(2);
   }
+}
+
+async function checkSlideOverflow(htmlPath) {
+  const browser = await launchChromium();
 
   try {
     const page = await browser.newPage({ viewport: { width: 1400, height: 900 } });
@@ -227,6 +230,70 @@ async function checkSlideOverflow(htmlPath) {
 
         return parts.join("; ");
       }
+    });
+  } finally {
+    await browser.close();
+  }
+}
+
+async function checkCharts(htmlPath) {
+  const browser = await launchChromium();
+
+  try {
+    const page = await browser.newPage({ viewport: { width: 1400, height: 900 } });
+    await page.goto(pathToFileURL(htmlPath).href);
+
+    return await page.evaluate(() => {
+      const VALID_TYPES = new Set(["bar", "line", "pie", "doughnut"]);
+      const errors = [];
+      const slides = [...document.querySelectorAll(".slide")];
+
+      for (const [i, slide] of slides.entries()) {
+        const slideNum = i + 1;
+
+        for (const script of slide.querySelectorAll("script")) {
+          if (script.getAttribute("type") !== "application/json") {
+            errors.push(`invalid chart | Slide ${slideNum} | script must have type="application/json"`);
+          }
+          if (!script.closest("[data-pptx-chart]")) {
+            errors.push(`invalid chart | Slide ${slideNum} | script must be inside a [data-pptx-chart] element`);
+          }
+        }
+
+        for (const chart of slide.querySelectorAll("[data-pptx-chart]")) {
+          const script = chart.querySelector('script[type="application/json"]');
+          if (!script) {
+            errors.push(`invalid chart | Slide ${slideNum} | chart placeholder missing <script type="application/json">`);
+            continue;
+          }
+
+          let config;
+          try {
+            config = JSON.parse(script.textContent);
+          } catch {
+            errors.push(`invalid chart | Slide ${slideNum} | chart JSON is not valid`);
+            continue;
+          }
+
+          if (!config.type || !VALID_TYPES.has(config.type)) {
+            errors.push(`invalid chart | Slide ${slideNum} | type must be one of bar/line/pie/doughnut`);
+            continue;
+          }
+
+          if (!Array.isArray(config.data) || config.data.length === 0) {
+            errors.push(`invalid chart | Slide ${slideNum} | data must be a non-empty array`);
+            continue;
+          }
+
+          for (const [si, series] of config.data.entries()) {
+            if (!series.name || !Array.isArray(series.labels) || !Array.isArray(series.values)) {
+              errors.push(`invalid chart | Slide ${slideNum} | series ${si + 1} must have name, labels, values`);
+            }
+          }
+        }
+      }
+
+      return errors;
     });
   } finally {
     await browser.close();

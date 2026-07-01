@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Valid Chart</title>
+    <style>
+      .slide { width: 1536px; height: 864px; }
+      .chart { width: 400px; height: 300px; }
+    </style>
+  </head>
+  <body>
+    <section class="slide">
+      <div class="chart" data-pptx-chart>
+        <p>柱状图</p>
+        <script type="application/json" data-pptx-chart-data>
+        {
+          "type": "bar",
+          "data": [
+            { "name": "收入", "labels": ["A", "B"], "values": [10, 20] }
+          ]
+        }
+        </script>
+      </div>
+    </section>
+  </body>
+</html>

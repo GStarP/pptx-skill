@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Chart Bad Type</title>
+    <style>.slide { width: 1536px; height: 864px; }</style>
+  </head>
+  <body>
+    <section class="slide">
+      <div data-pptx-chart>
+        <p>散点图</p>
+        <script type="application/json" data-pptx-chart-data>
+        {
+          "type": "scatter",
+          "data": [
+            { "name": "收入", "labels": ["A"], "values": [10] }
+          ]
+        }
+        </script>
+      </div>
+    </section>
+  </body>
+</html>

@@ -107,6 +107,11 @@ async function writePptx(layout, destination) {
           continue;
         }
 
+        if (element.type === "chart") {
+          addChart(pptx, slide, element);
+          continue;
+        }
+
         if (element.type === "shape") {
           addShape(pptx, slide, element);
           continue;
@@ -404,8 +409,41 @@ async function extractLayoutFromHtml(htmlPath) {
         };
       }
 
+      function resolveCssVar(color) {
+        if (typeof color === "string" && color.startsWith("--")) {
+          const value = getComputedStyle(document.documentElement).getPropertyValue(color).trim();
+          return value || color;
+        }
+        return color;
+      }
+
+      function chartFor(element, slide) {
+        const script = element.querySelector('script[type="application/json"]');
+        if (!script) {
+          throw new Error('chart placeholder missing <script type="application/json">');
+        }
+
+        const config = JSON.parse(script.textContent);
+
+        if (Array.isArray(config.options?.chartColors)) {
+          config.options.chartColors = config.options.chartColors.map(resolveCssVar);
+        }
+
+        return {
+          type: "chart",
+          ...boxFor(element, slide),
+          chartType: config.type,
+          chartData: config.data,
+          chartOptions: config.options ?? {},
+        };
+      }
+
       function elementFor(element, slide) {
         const tag = element.tagName.toLowerCase();
+
+        if (tag === "div" && element.hasAttribute("data-pptx-chart")) {
+          return chartFor(element, slide);
+        }
 
         if (tag === "div") {
           const style = containerStyleFor(element);
@@ -465,7 +503,14 @@ async function extractLayoutFromHtml(htmlPath) {
         const selector = "div, p, img, table, svg rect, svg circle, svg ellipse, svg line, svg polyline, svg polygon, svg text";
         const elements = [...slide.querySelectorAll(selector)]
           .filter(visible)
-          .filter((element) => element.tagName.toLowerCase() === "table" || !element.closest("table"))
+          .filter((element) => {
+            const tag = element.tagName.toLowerCase();
+            if (tag === "table") return true;
+            if (element.closest("table")) return false;
+            if (element.hasAttribute("data-pptx-chart")) return true;
+            if (element.closest("[data-pptx-chart]")) return false;
+            return true;
+          })
           .map((element) => elementFor(element, slide))
           .filter(Boolean);
 
@@ -786,6 +831,21 @@ function tableBorderFromCss(border) {
       width: value.width * PT_PER_PX,
     };
   });
+}
+
+function addChart(pptx, slide, element) {
+  const chartType = pptx.charts[element.chartType.toUpperCase()];
+  if (!chartType) {
+    throw new Error(`Unsupported chart type: ${element.chartType}`);
+  }
+
+  const options = { ...element.chartOptions, ...boxOptions(element) };
+
+  if (Array.isArray(element.chartOptions?.chartColors)) {
+    options.chartColors = element.chartOptions.chartColors.map(toPptxColor);
+  }
+
+  slide.addChart(chartType, element.chartData, options);
 }
 
 function addShape(pptx, slide, element) {

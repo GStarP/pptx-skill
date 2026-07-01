@@ -53,13 +53,11 @@ html head meta title link style body
 ### 2.4 svg
 
 ```text
-svg g rect circle ellipse line polyline polygon text
+svg g rect circle ellipse line polyline polygon
 ```
 
-仅允许使用这些元素构建 svg。用于装饰和图表，被转为 PPTX 原生形状。
+仅允许使用这些元素构建 svg。用于装饰，被转为 PPTX 原生形状。
 
-- `<svg data-pptx-role="chart">` 代表此 svg 为图表
-- 只有图表 svg 可以包含 `text`，用于坐标轴、刻度、数据标签、系列名称等必须跟随图表坐标的文字
 - 不应使用 svg 的情况：
   - 背景色优先用 div + 背景色 实现
   - 矩形色块优先用 div + 背景色 + 绝对定位 实现
@@ -80,6 +78,16 @@ table thead tbody tr th td
 
 - `th` 和 `td` 左对齐，仅允许直接包含文字
 - 支持的样式：背景色、边框、字体、字号、字重、颜色、对齐
+
+### 2.7 图表
+
+`<div data-pptx-chart>` 作为图表占位容器，被转为 PPTX 原生图表。
+
+- 占位 div 内部结构：
+  - 一个 `p` 标签：写图表类型和标题（如"柱状图·业务收入"），仅在 HTML 中显示图表内容，不出现在 PPTX 中
+  - 一个 `<script type="application/json" data-pptx-chart-data>`：承载完整图表配置 JSON
+    - 仅允许在此处使用 script 元素
+- 图表配置的完整介绍见 `./pptx-chart.md`
 
 ## 3. CSS 规则
 

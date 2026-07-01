@@ -127,3 +127,25 @@ test("富文本转换时折叠 HTML 缩进空白但保留 run 间空格", async 
     await rm(tempDir, { recursive: true, force: true });
   }
 });
+
+test("把图表占位转成 PPTX 原生图表", async () => {
+  const tempDir = await mkdtemp(join(tmpdir(), "generate-pptx-"));
+  const outputPath = join(tempDir, "deck.pptx");
+
+  try {
+    const result = await runGenerate([join(fixtureDir, "chart.html"), "--output", outputPath]);
+
+    assert.equal(result.code, 0, result.output);
+
+    const zip = await readZipEntries(outputPath);
+    const chartFiles = Object.keys(zip.files).filter((p) => /^ppt\/charts\/chart\d+\.xml$/.test(p));
+    assert.equal(chartFiles.length, 1, "应生成一个图表部件");
+
+    const chartXml = await readZipText(zip, chartFiles[0]);
+    assert.match(chartXml, /核心业务/);
+    assert.match(chartXml, /72\.4/);
+    assert.match(chartXml, /1B3A5C/);
+  } finally {
+    await rm(tempDir, { recursive: true, force: true });
+  }
+});
